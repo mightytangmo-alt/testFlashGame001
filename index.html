@@ -2,40 +2,19 @@
 <html lang="th">
 <head>
   <meta charset="utf-8">
-  <title>Flash Game Debug</title>
+  <title>Flash Game</title>
+  <script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
   <style>
     body, html {
       margin: 0; padding: 0; width: 100%; height: 100%;
-      background-color: #222; color: #fff; font-family: sans-serif;
-      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      background: #000; display: flex; justify-content: center; align-items: center;
     }
-    #status { margin-bottom: 10px; font-size: 16px; color: #ffcc00; }
-    ruffle-player { width: 800px; height: 600px; max-width: 95vw; max-height: 85vh; border: 2px solid #555; }
+    embed {
+      width: 100vw; height: 100vh;
+    }
   </style>
 </head>
 <body>
-  <div id="status">กำลังโหลด Ruffle...</div>
-  <div id="game-container"></div>
-
-  <script src="https://unpkg.com"></script>
-  <script>
-    const statusEl = document.getElementById("status");
-    window.addEventListener("load", () => {
-      if (!window.RufflePlayer) {
-        statusEl.innerText = "❌ โหลดสคริปต์ Ruffle ไม่สำเร็จ (อาจถูกบล็อกหรือเน็ตมีปัญหา)";
-        return;
-      }
-      statusEl.innerText = "⏳ โหลด Ruffle สำเร็จ กำลังเปิดไฟล์เกม...";
-      const ruffle = window.RufflePlayer.newest();
-      const player = ruffle.createPlayer();
-      document.getElementById("game-container").appendChild(player);
-
-      player.load("testGame01.swf").then(() => {
-        statusEl.style.display = "none"; // ซ่อนข้อความเมื่อโหลดสำเร็จ
-      }).catch((err) => {
-        statusEl.innerText = "❌ โหลดไฟล์เกมไม่สำเร็จ: " + err;
-      });
-    });
-  </script>
+  <embed src="testGame01.swf" type="application/x-shockwave-flash" />
 </body>
 </html>
