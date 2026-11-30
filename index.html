@@ -1,20 +1,43 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="utf-8">
-  <title>Flash Game</title>
-  <script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
-  <style>
-    body, html {
-      margin: 0; padding: 0; width: 100%; height: 100%;
-      background: #000; display: flex; justify-content: center; align-items: center;
-    }
-    embed {
-      width: 100vw; height: 100vh;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Flash Game</title>
+    <style>
+        body {
+            margin: 0;
+            background-color: #111;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        #container {
+            width: 800px;  /* ปรับความกว้างตามขนาดเกม */
+            height: 600px; /* ปรับความสูงตามขนาดเกม */
+        }
+    </style>
+    <!-- ดึงสคริปต์ Ruffle มาใช้งาน -->
+    <script src="https://unpkg.com"></script>
 </head>
 <body>
-  <embed src="testGame01.swf" type="application/x-shockwave-flash" />
+    <div id="container"></div>
+
+    <script>
+        window.RufflePlayer = window.RufflePlayer || {};
+        window.addEventListener("load", (event) => {
+            const ruffle = window.RufflePlayer.newest();
+            const player = ruffle.createPlayer();
+            const container = document.getElementById("container");
+            
+            player.style.width = "100%";
+            player.style.height = "100%";
+            container.appendChild(player);
+            
+            // เปลี่ยนชื่อไฟล์ game.swf ให้ตรงกับชื่อไฟล์เกมของคุณ
+            player.load("testGame01.swf"); 
+        });
+    </script>
 </body>
 </html>
