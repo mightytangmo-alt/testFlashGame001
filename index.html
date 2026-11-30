@@ -1,43 +1,85 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Flash Game</title>
-    <style>
-        body {
-            margin: 0;
-            background-color: #111;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-        }
-        #container {
-            width: 800px;  /* ปรับความกว้างตามขนาดเกม */
-            height: 600px; /* ปรับความสูงตามขนาดเกม */
-        }
-    </style>
-    <!-- ดึงสคริปต์ Ruffle มาใช้งาน -->
-    <script src="https://unpkg.com"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flash Game Player</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: #111317;
+      color: #f3f4f6;
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      gap: 12px;
+    }
+    .game-frame {
+      width: 100%;
+      max-width: 800px;
+      aspect-ratio: 4 / 3;
+      background-color: #000;
+      border: 1px solid #2a2f3a;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    .game-frame ruffle-player {
+      width: 100%;
+      height: 100%;
+    }
+    .hint {
+      font-size: 0.875rem;
+      color: #9ca3af;
+      text-align: center;
+    }
+  </style>
 </head>
 <body>
-    <div id="container"></div>
+  <div id="game-container" class="game-frame"></div>
+  <p class="hint">หากเกมไม่ตอบสนองต่อปุ่มกด ให้คลิกที่หน้าจอเกม 1 ครั้งก่อน</p>
 
-    <script>
-        window.RufflePlayer = window.RufflePlayer || {};
-        window.addEventListener("load", (event) => {
-            const ruffle = window.RufflePlayer.newest();
-            const player = ruffle.createPlayer();
-            const container = document.getElementById("container");
-            
-            player.style.width = "100%";
-            player.style.height = "100%";
-            container.appendChild(player);
-            
-            // เปลี่ยนชื่อไฟล์ game.swf ให้ตรงกับชื่อไฟล์เกมของคุณ
-            player.load("testGame01.swf"); 
-        });
-    </script>
+  <!-- ตั้งค่า Ruffle ก่อนโหลดสคริปต์ -->
+  <script>
+    window.RufflePlayer = window.RufflePlayer || {};
+    window.RufflePlayer.config = {
+      autoplay: "auto",
+      unmuteOverlay: "visible",
+      letterbox: "on"
+    };
+  </script>
+
+  <!-- โหลด Ruffle จาก CDN -->
+  <script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
+
+  <!-- สร้าง Player และโหลดไฟล์ .swf -->
+  <script>
+    const SWF_FILE_PATH = "./game.swf"; // เปลี่ยนเป็นชื่อไฟล์ .swf ของคุณ
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const ruffle = window.RufflePlayer.newest();
+      const player = ruffle.createPlayer();
+      const container = document.getElementById("game-container");
+
+      container.innerHTML = "";
+      container.appendChild(player);
+
+      player.load(SWF_FILE_PATH).catch((err) => {
+        console.error("โหลดไฟล์เกมไม่สำเร็จ:", err);
+        container.innerHTML =
+          '<p style="padding:16px;text-align:center;">ไม่สามารถโหลดไฟล์เกมได้ กรุณาตรวจสอบชื่อไฟล์ .swf และเส้นทาง</p>';
+      });
+    });
+  </script>
 </body>
 </html>
